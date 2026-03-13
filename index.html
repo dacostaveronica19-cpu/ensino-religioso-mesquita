@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal do Ensino Religioso - Mesquita/RJ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .active-tab { border-bottom: 4px solid #1e40af; color: #1e40af; }
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-in-out; }
+        .accordion-item.open .accordion-content { max-height: 5000px; }
+        .accordion-item.open .chevron { transform: rotate(180deg); }
+        .hero-gradient { background: linear-gradient(135deg, #0f172a 0%, #1e40af 100%); }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-gray-50 text-slate-900">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50 border-b">
+        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center h-16">
+            <div class="flex items-center gap-2">
+                <i class="fas fa-balance-scale text-blue-800 text-2xl"></i>
+                <span class="font-black text-xl tracking-tighter text-slate-800 uppercase">Mesquita ER 2022</span>
+            </div>
+            <nav class="hidden md:flex gap-8 text-xs font-bold uppercase tracking-widest text-slate-500">
+                <a href="#fundamentos" class="hover:text-blue-700">Fundamentos</a>
+                <a href="#habilidades" class="hover:text-blue-700">Mapa de Habilidades</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-gradient text-white py-12 px-4">
+        <div class="max-w-5xl mx-auto text-center">
+            <h1 class="text-3xl md:text-5xl font-black mb-4 uppercase tracking-tighter italic">Referencial Docente Integral</h1>
+            <p class="text-blue-100 text-lg font-light max-w-3xl mx-auto leading-relaxed">
+                Banco de Dados: Habilidades, Objetivos e Atividades Laicas para Sala de Aula.
+            </p>
+        </div>
+    </section>
+
+    <section id="fundamentos" class="py-10 bg-white border-b">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8 text-center md:text-left">
+                <div class="p-6 bg-slate-50 rounded-2xl">
+                    <h3 class="font-bold text-blue-800 uppercase text-xs mb-3 tracking-widest text-center">Fundamentação BNCC</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed text-center">O Ensino Religioso é uma área do conhecimento que estuda o <strong>Fenômeno Religioso</strong> sob a ótica da antropologia, sociologia e história, focando na diversidade cultural e nos direitos humanos.</p>
+                </div>
+                <div class="p-6 bg-slate-50 rounded-2xl">
+                    <h3 class="font-bold text-red-700 uppercase text-xs mb-3 tracking-widest text-center">Laicidade e Neutralidade</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed text-center">Não confessional. Evita termos de validação (como "sagrado") e referências a textos específicos (Gênesis) para garantir a liberdade de crença e não-crença de todos os alunos.</p>
+                </div>
+                <div class="p-6 bg-slate-50 rounded-2xl">
+                    <h3 class="font-bold text-slate-800 uppercase text-xs mb-3 tracking-widest text-center">Praticidade Docente</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed text-center">Atividades realistas para 45-50 min. Sem tarefas externas ou entrevistas. Foco total em dinâmicas de sala, análise de imagens e escrita reflexiva.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="habilidades" class="py-12 bg-slate-100 min-h-screen">
+        <div class="max-w-7xl mx-auto px-4">
+            <nav class="flex overflow-x-auto gap-2 mb-8 pb-2 scrollbar-hide justify-start lg:justify-center" id="tab-nav"></nav>
+            
+            <div class="max-w-xl mx-auto mb-8">
+                <div class="relative">
+                    <i class="fas fa-search absolute left-5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input type="text" id="skillSearch" placeholder="Pesquisar por código ou tema..." 
+                           class="w-full pl-14 pr-6 py-3 rounded-full border-2 border-slate-200 focus:border-blue-600 outline-none transition text-sm">
+                </div>
+            </div>
+
+            <div id="tab-content-area" class="space-y-4"></div>
+        </div>
+    </section>
+
+    <footer class="py-8 bg-white border-t text-center text-slate-400 text-[10px] font-bold uppercase tracking-[0.3em]">
+        Secretaria Municipal de Educação de Mesquita — Departamento Pedagógico
+    </footer>
+
+    <script>
+        const curriculum = [
+            {
+                year: "1º Ano", id: "yr1",
+                skills: [
+                    { id: "EF01ER01", title: "Diferenças e Semelhanças", obj: "Identificar semelhanças e diferenças entre o eu, o outro e o nós.", detail: "Percepção de alteridade. Reconhecimento de que a identidade se constrói na relação com a diversidade física e cultural do grupo.", acts: ["Desenho: 'Eu e meu colega' destacando traços únicos.", "Classificação visual: Agrupar figuras humanas por semelhanças variadas.", "Roda de conversa rápida: Identificar um objeto comum a todos na sala."] },
+                    { id: "EF01ER02", title: "O Nome Próprio", obj: "Reconhecer que o seu nome identifica e diferencia as pessoas.", detail: "O nome como direito à identidade e patrimônio histórico pessoal.", acts: ["Mural de crachás: Decorar o nome com cores favoritas.", "Acróstico: Associar a inicial do nome a um adjetivo positivo.", "Escrita criativa: O nome como marca pessoal no caderno."] },
+                    { id: "EF01ER03/04", title: "Respeito e Diversidade", obj: "Respeitar características físicas e subjetivas; valorizar a vida.", detail: "Ética do cuidado com o corpo e com todas as manifestações de vida no ambiente.", acts: ["Mosaico humano: Colagem com diferentes tipos de cabelos e peles.", "Observação: Notar a diversidade de plantas no pátio da escola.", "Debate: Por que devemos cuidar das plantas e animais da escola?"] },
+                    { id: "EF01ER05/06", title: "Memórias e Saberes", obj: "Identificar sentimentos e memórias manifestados em espaços.", detail: "Análise de como espaços e objetos guardam a história das pessoas.", acts: ["Desenho: Um objeto que conte uma história da sua casa.", "Painel de emoções: Associar cores a sentimentos comuns.", "Relato curto: Contar algo importante que aprendeu com alguém mais velho."] }
+                ]
+            },
+            {
+                year: "2º Ano", id: "yr2",
+                skills: [
+                    { id: "EF02ER01/02", title: "Espaços e Costumes", obj: "Reconhecer espaços de convivência e identificar costumes diversos.", detail: "Estudo das normas sociais em diferentes ambientes comunitários.", acts: ["Tabela: O que podemos fazer na praça vs na sala de aula.", "Desenho: Costumes de comemoração vistos na vizinhança.", "Escrita: Descrever uma regra de convivência da sua família."] },
+                    { id: "EF02ER03/04", title: "Símbolos e Memórias", obj: "Identificar formas de registro de memórias e símbolos nos espaços.", detail: "Introdução à semiótica: imagens que comunicam valores e histórias.", acts: ["Análise de fotos: Notar mudanças na escola ao longo do tempo.", "Caça ao símbolo: Desenhar logos e ícones vistos na escola.", "Criação de símbolo: Criar um ícone que represente a amizade."] },
+                    { id: "EF02ER05", title: "Símbolos Culturais", obj: "Distinguir e respeitar símbolos de distintas manifestações.", detail: "Identificação técnica de marcas visuais de grupos diversos sem juízo de valor.", acts: ["Cartões de memória: Associar símbolos a seus nomes técnicos.", "Colorir: Padrões geométricos presentes em diversas culturas.", "Roda de conversa: O papel do respeito aos objetos alheios."] },
+                    { id: "EF02ER06/07", title: "Alimentos e Culturas", obj: "Exemplificar e identificar significados de alimentos em tradições.", detail: "Antropologia da alimentação: comida como patrimônio cultural.", acts: ["Cardápio visual: Alimentos que unem as pessoas em festas.", "Desenho técnico: Grãos e frutos valorizados em 3 continentes.", "Ficha descritiva: Qual prato sua família faz para celebrar algo?"] }
+                ]
+            },
+            {
+                year: "3º Ano", id: "yr3",
+                skills: [
+                    { id: "EF03ER01/02", title: "Territórios de Prática", obj: "Caracterizar espaços de reunião como locais de práticas coletivas.", detail: "Geografia aplicada à organização das comunidades.", acts: ["Planta baixa: Desenhar como as pessoas se sentam em reuniões.", "Mapa de Mesquita: Marcar centros de cultura próximos.", "Imagens: Comparar fachadas de locais de encontro de 3 grupos."] },
+                    { id: "EF03ER03/04", title: "Celebrações Culturais", obj: "Identificar práticas celebrativas de tradições diversas.", detail: "Análise do calendário social e ritos de comemoração.", acts: ["Calendário festivo: Listar datas tradicionais de Mesquita.", "Escrita: Criar um convite focado na recepção e respeito.", "Debate: A diferença entre festa privada e festa pública."] },
+                    { id: "EF03ER05/06", title: "Indumentárias", obj: "Reconhecer roupas e acessórios como elementos das identidades.", detail: "A vestimenta como linguagem de pertencimento e cultura.", acts: ["Mural: Recortes de vestes tradicionais de diversos povos.", "Estudo de cores: O que cores específicas comunicam na roupa?", "Desenho: Acessórios que marcam a história de uma cultura."] }
+                ]
+            },
+            {
+                year: "4º Ano", id: "yr4",
+                skills: [
+                    { id: "EF04ER01/02", title: "Ritos Sociais", obj: "Identificar ritos presentes no cotidiano e suas funções.", detail: "O papel do rito na manutenção da ordem e sentido grupal.", acts: ["Tabela: Hábitos diários vs Ritos de grupo.", "Análise: Passos de uma cerimônia escolar.", "Escrita: 'Um momento que acontece sempre do mesmo jeito'."] },
+                    { id: "EF04ER03", title: "Passagem e Iniciação", obj: "Caracterizar ritos de iniciação e passagem em diversos grupos.", detail: "Transições sociais marcadas por cerimônias laicas ou culturais.", acts: ["Estudo de caso: Como se celebra a maioridade em 2 países.", "Linha do tempo: Etapas da vida do nascimento à juventude.", "Imagens: Símbolos usados em união de casais em 3 culturas."] },
+                    { id: "EF04ER04", title: "Expressões de Convicção", obj: "Identificar formas de expressão oral, gestual e sonora de valores.", detail: "Manifestação de valores através do corpo e da voz.", acts: ["Análise sonora: Ritmos musicais de 3 matrizes de cultura.", "Estudo gestual: Sinais de mãos que indicam paz ou boas-vindas.", "Escrita: 'Como expressar agradecimento sem falar'."] },
+                    { id: "EF04ER05", title: "Arte e Representação", obj: "Identificar representações culturais na pintura e arquitetura.", detail: "Estética como veículo de comunicação de ideias de valor.", acts: ["Desenho: Criar padrões simétricos usados em decorações rituais.", "Análise: Como cores e luzes mudam o clima de um espaço.", "Mural: Exemplos de arquitetura voltada para reuniões coletivas."] }
+                ]
+            },
+            {
+                year: "5º Ano", id: "yr5",
+                skills: [
+                    { id: "EF05ER01/02/03", title: "Narrativas de Origem", obj: "Identificar narrativas de origem e suas funções em culturas.", detail: "Relatos explicativos do universo como patrimônio cultural.", acts: ["Texto: Comparar 2 narrativas de origem (ex: indígena e nórdica).", "Ilustração: Como cada povo imagina o início de tudo.", "Debate: A função da história na união de um povo."] },
+                    { id: "EF05ER04/05/06", title: "Tradição Oral", obj: "Identificar papel dos sábios e elementos da tradição oral.", detail: "Valorização da memória preservada verbalmente.", acts: ["Leitura: Contos africanos sobre sabedoria.", "Mural de provérbios: Frases de efeito moral da sabedoria popular.", "Lista: O que aprendemos com os mais velhos sem usar livros."] },
+                    { id: "EF05ER07", title: "Ensinamentos e Condutas", obj: "Reconhecer em relatos ensinamentos relacionados a condutas.", detail: "Ética prática contida em histórias e fábulas.", acts: ["Fábula: Identificar a moral da história de um conto clássico.", "Escrita: Criar uma história curta sobre ajudar o próximo.", "Roda de ideias: Valores vistos em histórias contadas em casa."] }
+                ]
+            },
+            {
+                year: "6º Ano", id: "yr6",
+                skills: [
+                    { id: "EF06ER01 ao 05", title: "Tradição Escrita", obj: "Reconhecer papel da escrita e valorizar diversidade de textos.", detail: "Escrita como tecnologia de preservação de leis e memórias.", acts: ["Análise: Estrutura física de livros antigos (capas, tipos de papel).", "Comparativo: Ensinamentos sobre respeito em 3 textos culturais.", "Escrita: Registrar uma norma de convivência em papel especial."] },
+                    { id: "EF06ER06/07", title: "Narrativa, Rito e Símbolo", obj: "Exemplificar a relação entre narrativa, gesto e imagem.", detail: "Interconexão dos elementos estruturantes de uma tradição.", acts: ["Diagrama: Ligar um símbolo a uma prática específica.", "Cartaz: Identificar a história por trás de uma festa popular.", "Criação: Inventar um ícone para uma regra de respeito na escola."] },
+                    { id: "EF06ER08 ao 11MESQ", title: "Patrimônio de Mesquita", obj: "Identificar marcas culturais e lugares de memória em Mesquita.", detail: "Pertencimento local e arquitetura municipal.", acts: ["Mapa: Listar 3 locais que contam a história de Mesquita.", "Análise: Estilos de construção de locais de reunião da cidade.", "Ficha técnica: Marcas de cultura visíveis na rua da escola."] },
+                    { id: "EF06ER12 ao 14MESQ", title: "Lideranças Locais", obj: "Reconhecer lideranças e tradições inseridas no município.", detail: "Sujeitos históricos na construção da memória local.", acts: ["Minibiografia: Ficha sobre um líder social de Mesquita.", "Calendário: Origem histórica das datas festivas municipais.", "Mural: O papel de figuras públicas na história da cidade."] }
+                ]
+            },
+            {
+                year: "7º Ano", id: "yr7",
+                skills: [
+                    { id: "EF07ER01/02/09MESQ", title: "Mística e Ciência", obj: "Reconhecer práticas de espiritualidade e hipóteses científicas.", detail: "Diálogo entre experiência subjetiva e método científico.", acts: ["Texto: Como a ciência estuda o efeito do relaxamento/foco.", "Debate: Diferença entre fato observável e convicção pessoal.", "Análise: Eventos da natureza explicados por mitos e pela ciência."] },
+                    { id: "EF07ER03/04/10/11MESQ", title: "Lideranças e Sociedade", obj: "Exemplificar lideranças e suas contribuições à sociedade.", detail: "Liderança como serviço social e mobilização por valores.", acts: ["Perfil: Trajetória de figuras históricas da paz (ex: Mandela).", "Lista: O que líderes comunitários fazem pelo bairro?", "Autoavaliação: Qualidades de um líder que resolve conflitos."] },
+                    { id: "EF07ER05/06/12/13MESQ", title: "Ética e Valores", obj: "Identificar princípios éticos que influenciam condutas.", detail: "Diferença entre normas de grupos e ética cidadã universal.", acts: ["Dilemas: Resolver casos éticos sem usar argumentos religiosos.", "Código: Criar 10 regras de ouro para a convivência na turma.", "Redação: 'A ética como base para o respeito mútuo'."] },
+                    { id: "EF07ER07/08/14/15MESQ", title: "Direitos Humanos", obj: "Discutir papel de lideranças na defesa dos direitos humanos.", detail: "Promoção da liberdade e dignidade em contextos diversos.", acts: ["Análise: Artigos da Declaração Universal de Direitos Humanos.", "Painel: Pessoas que lutaram pela liberdade de pensamento.", "Debate: O limite entre expressar opinião e respeitar o outro."] }
+                ]
+            },
+            {
+                year: "8º Ano", id: "yr8",
+                skills: [
+                    { id: "EF08ER01/02/08/09MESQ", title: "Crenças e Minorias", obj: "Analisar como crenças influenciam escolhas e minorias.", detail: "Impacto das convicções na justiça social e diversidade racial.", acts: ["Análise: O papel das convicções na proteção de grupos vulneráveis.", "Escrita: Como praticar o acolhimento ao diferente na escola.", "Mural: A diversidade na formação do povo brasileiro."] },
+                    { id: "EF08ER03/10MESQ", title: "Doutrinas e Leis", obj: "Analisar doutrinas e visões de mundo perante leis.", detail: "O Estado laico e a proteção constitucional de visões de mundo.", acts: ["Leitura: O artigo 5º da Constituição e a liberdade de crença.", "Infográfico: A separação entre decisões do Estado e doutrinas.", "Comparativo: Visões sobre o luto em 3 culturas mundiais."] },
+                    { id: "EF08ER04 ao 06", title: "Esfera Pública", obj: "Discutir limites da interferência religiosa na vida pública.", detail: "Sistemas de saúde e educação sob a ótica da laicidade.", acts: ["Debate: Por que o ensino público deve ser laico?", "Análise: O papel de instituições de caridade na sociedade.", "Redação: 'A importância de um Estado que respeita a todos'."] },
+                    { id: "EF08ER07/11/12/13MESQ", title: "Mídias e Tecnologia", obj: "Analisar assédio e intolerância nas mídias digitais.", detail: "Ética digital e combate ao preconceito online.", acts: ["Monitoramento: Identificar discursos agressivos em comentários online.", "Campanha: Criar um slogan visual contra a intolerância na web.", "Análise: O impacto das comunicações de massa na opinião pública."] }
+                ]
+            },
+            {
+                year: "9º Ano", id: "yr9",
+                skills: [
+                    { id: "EF09ER01/02", title: "Bioética e Cuidado", obj: "Analisar princípios para o cuidado da vida e mídias.", detail: "Respeito à dignidade humana e análise crítica de valores.", acts: ["Quadro: O que significa 'cuidar da vida' para 3 culturas?", "Análise: Como a vida é apresentada em notícias de TV.", "Lista: Valores que protegem o bem-estar coletivo."] },
+                    { id: "EF09ER03/04/05", title: "Sentidos do Fim", obj: "Identificar sentidos do viver e morrer e ideias de imortalidade.", detail: "Estudo comparado de ritos fúnebres como fatos culturais.", acts: ["Tabela: Visões sobre o pós-morte em 3 grupos mundiais.", "Análise: O papel do rito de despedida para a saúde emocional.", "Debate: A visão da ciência sobre a finitude da vida."] },
+                    { id: "EF09ER06/07/08", title: "Projeto de Vida", obj: "Construir projetos de vida assentados em princípios éticos.", detail: "Planejamento de futuro baseado em alteridade e respeito.", acts: ["Canvas: Metas pessoais guiadas por valores de respeito.", "Carta ao futuro: Escrita sobre o legado social que deseja deixar.", "Ficha: Como a ética guia minhas escolhas de estudo e trabalho."] },
+                    { id: "EF09ER09/10MESQ", title: "Democracia e Voto", obj: "Propor aprimoramento da democracia a partir da liberdade.", detail: "O papel do cidadão consciente na preservação de direitos.", acts: ["Simulação: Sugerir um projeto de lei municipal para o respeito.", "Análise: O papel da consciência individual no momento do voto.", "Mural: A liberdade de pensamento como pilar da democracia."] }
+                ]
+            },
+            {
+                year: "EJA", id: "eja",
+                skills: [
+                    { id: "P1/P2", title: "Identidades e Trabalho", obj: "Identificar semelhanças, diferenças e espaços de convivência.", detail: "Foco na trajetória do trabalhador e sua rede social.", acts: ["Roda: Memórias de trabalho e tradições de família.", "Mapa: Locais de acolhimento e respeito no bairro.", "Debate: O direito à diversidade no ambiente profissional."] },
+                    { id: "P3/P4", title: "Memória Adulta", obj: "Identificar registros de memória, símbolos e ritos.", detail: "Valorização da experiência acumulada e patrimônio imaterial.", acts: ["Inventário: Símbolos que representam força e proteção.", "Playlist: Canções que marcaram épocas e valores pessoais.", "Escrita: 'Um costume de família que guardo com carinho'."] },
+                    { id: "P5/P6", title: "Oralidade e Saber", obj: "Papel da tradição oral e escrita na preservação.", detail: "Valorização dos saberes herdados sem o uso de livros.", acts: ["Relato: Uma lição de vida aprendida com um mestre/sábio.", "Análise: Ensinamentos práticos para o convívio em grupo.", "Debate: A importância da escuta para a resolução de conflitos."] },
+                    { id: "P7/P9", title: "Ética e Cidadania", obj: "Discutir ética, lideranças e mundo digital.", detail: "Cidadania plena e proteção de direitos para adultos.", acts: ["Fórum: Liberdade de pensamento e Direitos Humanos.", "Guia: Como identificar e evitar fake news de ódio.", "Workshop: Projeto de vida para a conclusão dos estudos."] }
+                ]
+            }
+        ];
+
+        function toggleAccordion(el) {
+            const item = el.closest('.accordion-item');
+            const isOpen = item.classList.contains('open');
+            document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
+            if (!isOpen) item.classList.add('open');
+        }
+
+        function renderYear(id) {
+            const data = curriculum.find(y => y.id === id);
+            const contentArea = document.getElementById('tab-content-area');
+            
+            contentArea.innerHTML = `
+                <div class="animate-in fade-in slide-in-from-bottom duration-500">
+                    <div class="mb-6 border-l-4 border-blue-900 pl-4">
+                        <h2 class="text-3xl font-black text-slate-800 uppercase tracking-tighter">${data.year}</h2>
+                        <p class="text-blue-600 font-bold text-[10px] uppercase tracking-widest">Plano de Trabalho / Mesquita</p>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        ${data.skills.map(s => `
+                            <div class="accordion-item bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden" data-search="${s.id} ${s.title} ${s.obj}">
+                                <button onclick="toggleAccordion(this)" class="w-full p-6 text-left flex justify-between items-center group">
+                                    <div class="flex items-center gap-4">
+                                        <div class="bg-slate-900 text-white text-[10px] font-black py-1.5 px-3 rounded-md">${s.id}</div>
+                                        <div class="font-bold text-slate-800 text-md group-hover:text-blue-700 transition-colors uppercase tracking-tight">${s.title}</div>
+                                    </div>
+                                    <i class="fas fa-chevron-down text-slate-300 chevron transition-transform text-md"></i>
+                                </button>
+                                <div class="accordion-content bg-slate-50/30">
+                                    <div class="p-8 border-t border-slate-100">
+                                        <div class="grid md:grid-cols-2 gap-8">
+                                            <div>
+                                                <h5 class="text-[9px] uppercase font-black text-blue-700 mb-2 tracking-widest">Objetivo Técnico</h5>
+                                                <p class="text-slate-700 leading-relaxed text-xs font-medium border-l-2 border-blue-100 pl-4">
+                                                    <strong class="text-slate-900 block mb-1 uppercase">${s.obj}</strong>
+                                                    ${s.detail}
+                                                </p>
+                                            </div>
+                                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-inner">
+                                                <h5 class="text-[9px] uppercase font-black text-green-600 mb-3 tracking-widest text-center">Opções de Atividades (45 min)</h5>
+                                                <ul class="space-y-3">
+                                                    ${s.acts.map((act, i) => `
+                                                        <li class="flex gap-3 text-[11px] font-bold text-slate-600">
+                                                            <span class="text-green-500 font-black">${i+1}.</span>
+                                                            ${act}
+                                                        </li>
+                                                    `).join('')}
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function initTabs() {
+            const nav = document.getElementById('tab-nav');
+            const years = ["1º Ano", "2º Ano", "3º Ano", "4º Ano", "5º Ano", "6º Ano", "7º Ano", "8º Ano", "9º Ano", "EJA"];
+            const ids = ["yr1", "yr2", "yr3", "yr4", "yr5", "yr6", "yr7", "yr8", "yr9", "eja"];
+            
+            years.forEach((y, i) => {
+                const btn = document.createElement('button');
+                btn.className = `tab-btn px-5 py-4 text-[10px] font-black whitespace-nowrap transition-all border-b-4 border-transparent text-slate-400 hover:text-blue-700 uppercase tracking-widest ${i === 0 ? 'active-tab' : ''}`;
+                btn.innerText = y;
+                btn.onclick = (e) => {
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active-tab'));
+                    e.target.classList.add('active-tab');
+                    renderYear(ids[i]);
+                };
+                nav.appendChild(btn);
+            });
+
+            // Proteção contra erro de null
+            const searchInput = document.getElementById('skillSearch');
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    const term = e.target.value.toLowerCase();
+                    document.querySelectorAll('.accordion-item').forEach(item => {
+                        item.style.display = item.dataset.search.toLowerCase().includes(term) ? 'block' : 'none';
+                    });
+                });
+            }
+
+            renderYear("yr1");
+        }
+
+        window.onload = initTabs;
+    </script>
+</body>
+</html>
